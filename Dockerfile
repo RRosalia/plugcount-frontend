@@ -1,10 +1,10 @@
-FROM node:20-alpine
+FROM oven/bun:1-alpine
 
 WORKDIR /app
 
 # Install dependencies
-COPY package*.json ./
-RUN npm install
+COPY package.json bun.lock* ./
+RUN bun install
 
 # Copy source code
 COPY . .
@@ -13,4 +13,4 @@ COPY . .
 EXPOSE 3000
 
 # Start development server
-CMD ["npm", "run", "dev"]
+CMD ["bun", "run", "dev"]
